@@ -124,6 +124,7 @@ ${p.body}
           <li><a href="/about/">About Grovix</a></li>
           <li><a href="/technology/">Technology</a></li>
           <li><a href="/contact/">Contact</a></li>
+          <li><a href="https://cinemity.ai/">cinemity.ai ↗</a></li>
           <li><a href="${site.ebooks}">ebooks.grovix.co.in ↗</a></li>
         </ul>
       </div>

@@ -10,7 +10,7 @@ export function pages({ site, ARR, strataSvg }) {
     ['business', 'Business enquiry'],
     ['partnership', 'Technology partnership'],
     ['investment', 'Investment enquiry'],
-    ['cinemity', 'Cinemity: demonstration or early access'],
+    ['cinemity', 'Cinemity: demonstration'],
     ['aihive', 'AIHive'],
     ['licensing', 'Ebooks and content licensing'],
     ['other', 'Something else'],
@@ -58,27 +58,14 @@ export function pages({ site, ARR, strataSvg }) {
   </div>
 </div>`;
 
-  /* ---------- Cinemity explorer ---------- */
-  const SHOTS = [
-    ['Home', 'Start from an occasion, a product or a goal. The Director sits beside every screen.', 'home.webp', 1364, 848, ''],
-    ['3D blockout', 'Place people and the camera on a floor plan before a frame is made.', 'blockout.webp', 1408, 796, ''],
-    ['Video', 'Camera, lens, light and model. The price shows on the button.', 'video.webp', 1126, 330, 'pad'],
-    ['Creator videos', 'Pick the format, the creator and the voice, with your real product.', 'ugc.webp', 1080, 730, 'pad'],
-    ['Cinema', 'Ad films with script, voice and scenes. Script and storyboard come first.', 'cinema.webp', 1126, 268, 'pad'],
-  ];
-  const explorer = () => `
-<div class="rv" data-explorer>
-  <div class="stage">
-    <div class="stage-bar"><i></i><span>Cinemity</span><span data-shot-name>Home</span><span class="sp">Screens from the current build</span></div>
-    <div class="stage-view">
-      ${SHOTS.map((s, i) => `<figure class="${i === 0 ? 'on ' : ''}${s[5]}"><img src="${C}/${s[2]}" width="${s[3]}" height="${s[4]}" alt="Cinemity screen: ${s[0]}. ${s[1]}" decoding="async"></figure>`).join('')}
-    </div>
-    <div class="tabs" role="tablist" aria-label="Cinemity screens">
-      ${SHOTS.map((s, i) => `<button role="tab" type="button" aria-selected="${i === 0}" data-name="${s[0]}"><b>${s[0]}</b><small>${s[1]}</small></button>`).join('')}
-    </div>
-  </div>
-  <p class="shot-note">Real screens from Cinemity. Some labels in the interface still carry the product’s earlier working name.</p>
-</div>`;
+  /* ---------- Made in Cinemity: clips from the live product site ---------- */
+  const CLIPS = { 'fly-in': 'Fly-In', 'giant-in-the-city': 'Giant in the City', 'frozen-rain': 'Frozen Rain', 'splash-crown': 'Splash Crown', 'pop-up-book': 'Pop-Up Book', 'statue-wakes': 'Statue Wakes', 'exploded-view': 'Exploded View', 'anime-opening': 'Anime Opening', 'door-to-anywhere': 'Door to Anywhere', 'ingredient-storm': 'Ingredient Storm', 'street-mic': 'Street Mic', 'rain-confession': 'Rain Confession', 'clay-you': 'Clay You' };
+  const clip = (k, cls = '') => `<figure class="clip ${cls}"><img src="${C}/work/${k}.jpg" width="540" height="960" loading="lazy" decoding="async" alt="${CLIPS[k]}: a still from a clip made in Cinemity."><video muted loop playsinline preload="none" data-src="${C}/work/${k}.mp4" aria-hidden="true" tabindex="-1"></video><figcaption>${CLIPS[k]}</figcaption></figure>`;
+  const reel = keys => `
+<div class="reel rv" role="group" aria-label="Clips made in Cinemity">${keys.map(k => clip(k)).join('')}</div>
+<p class="shot-note">Clips made in Cinemity, each from one picture and one prompt. Shown as published on cinemity.ai.</p>`;
+  const CINE = 'https://cinemity.ai/';
+  const CINE_START = 'https://app.cinemity.ai/login?mode=register';
 
   const PRINCIPLES = [
     ['Product engineering', 'We build products and run them ourselves. Decisions about architecture, pricing and quality are made by the people who answer for the result.'],
@@ -152,9 +139,9 @@ export function pages({ site, ARR, strataSvg }) {
       <span class="rv">${cineLogo(19)}</span>
       <h2 class="h1"><span class="rv-line">Meet Cinemity.</span><span class="rv-line" style="--d:.08s">One workspace for the entire <em class="s">creative process.</em></span></h2>
       <p class="lede rv">Cinemity brings planning, AI generation, 3D previsualisation and editing into one connected studio for brands, agencies and creators. It plans every shot with you, and shows the price before anything is made.</p>
-      <div class="btn-row rv" style="justify-content:center"><a class="btn btn-accent" href="/products/cinemity/">Explore Cinemity ${ARR}</a><span class="tag"><i></i>Early access</span></div>
+      <div class="btn-row rv" style="justify-content:center"><a class="btn btn-accent" href="/products/cinemity/">Explore Cinemity ${ARR}</a><a class="btn btn-ghost" href="${CINE}" target="_blank" rel="noopener">Visit cinemity.ai ↗</a></div>
     </div>
-    ${explorer()}
+    ${reel(['giant-in-the-city', 'splash-crown', 'frozen-rain', 'exploded-view', 'door-to-anywhere', 'pop-up-book'])}
     <div class="facts rv">
       <div><b class="num">47</b><span>camera moves, each written in the words a film crew uses</span></div>
       <div><b class="num">7</b><span>lenses, from 16mm ultra wide to anamorphic</span></div>
@@ -236,9 +223,9 @@ ${closing(true)}
         <h2 class="h2 rv">An AI studio for images, video and <em class="s">3D.</em></h2>
         <p class="lede rv">Our flagship. Brief it like an agency: it plans every shot, makes the film, the posters and every size, and checks the work before you spend.</p>
         <ul class="ticks rv"><li>Script and storyboard before anything is spent</li><li>47 camera moves, 7 lenses and 14 lighting set-ups</li><li>3D blockout and guide paths</li><li>An editor with captions, voice and music tracks</li><li>English and Indian languages</li></ul>
-        <div class="btn-row rv" style="margin-top:30px"><a class="btn btn-accent" href="/products/cinemity/">Explore Cinemity ${ARR}</a><span class="tag"><i></i>Early access</span></div>
+        <div class="btn-row rv" style="margin-top:30px"><a class="btn btn-accent" href="/products/cinemity/">Explore Cinemity ${ARR}</a><a class="link" href="${CINE}" target="_blank" rel="noopener">cinemity.ai ↗</a></div>
       </div>
-      <figure class="figure vis rv"><img src="${C}/home.webp" width="1364" height="848" alt="The Cinemity home screen, with the Director panel beside it" loading="lazy"><figcaption>Cinemity · Home. A real screen from the current build.</figcaption></figure>
+      <div class="vis trio rv">${clip('ingredient-storm')}${clip('street-mic')}${clip('statue-wakes')}</div>
     </div>
   </div>
 </section>
@@ -308,7 +295,7 @@ ${closing(true)}
   <div class="wrap grid">
     <div style="grid-column:1 / span 4" class="closing-head">${label('', 'Questions')}<h2 class="h2 rv" style="margin-top:22px">Asked often.</h2></div>
     <div style="grid-column:6 / span 7" class="closing-form faq rv">
-      <details><summary>How are the products related to Grovix Ventures?</summary><p>Cinemity, AIHive and Grovix Ebooks are products of Grovix Ventures Private Limited. Each has its own site and support. For AIHive accounts and support, visit getaihive.in.</p></details>
+      <details><summary>How are the products related to Grovix Ventures?</summary><p>Cinemity, AIHive and Grovix Ebooks are products of Grovix Ventures Private Limited. Each has its own site: cinemity.ai, getaihive.in and ebooks.grovix.co.in.</p></details>
       <details><summary>Are the ebooks licensed for AI training?</summary><p>Yes. Each agreement states the permitted uses, such as pre-training, fine-tuning and evaluation, along with scope and duration.</p></details>
       <details><summary>Which formats do you deliver?</summary><p>Plain text, JSONL with metadata, EPUB and PDF. Pre-chunked files can be arranged on request.</p></details>
       <details><summary>How is licence pricing decided?</summary><p>Every licence is quoted on enquiry, based on the subjects, volume, permitted use, exclusivity and delivery you need.</p></details>
@@ -331,12 +318,12 @@ ${closing(true)}
       <span class="rv">${cineLogo(22)}</span>
       <h1 class="h1" style="margin:0;max-width:none"><span class="rv-line">One workspace for the</span><span class="rv-line" style="--d:.08s">entire <em class="s">creative process.</em></span></h1>
       <p class="lede rv">Cinemity is an AI studio for images, video and 3D. Brief it like an agency: it plans every shot, makes the film and every size, and checks the work before you spend.</p>
-      <div class="btn-row rv" style="justify-content:center"><a class="btn btn-accent" href="/contact/?interest=cinemity">Request early access ${ARR}</a><a class="btn btn-ghost" href="#demo">See the product</a></div>
-      <span class="tag rv"><i></i>Early access · A product of Grovix Ventures</span>
+      <div class="btn-row rv" style="justify-content:center"><a class="btn btn-accent" href="${CINE_START}" target="_blank" rel="noopener">Start in Cinemity ↗</a><a class="btn btn-ghost" href="#demo">See the work</a></div>
+      <span class="tag rv"><i></i>Live at cinemity.ai · A product of Grovix Ventures</span>
     </div>
   </div>
 </section>
-<section class="cine" style="padding-bottom:var(--section)" id="demo"><div class="wrap">${explorer()}</div></section>
+<section class="cine" style="padding-bottom:var(--section)" id="demo"><div class="wrap">${reel(['giant-in-the-city', 'frozen-rain', 'splash-crown', 'pop-up-book', 'statue-wakes', 'exploded-view', 'anime-opening', 'door-to-anywhere'])}</div></section>
 
 <section class="section paper">
   <div class="wrap">
@@ -372,18 +359,23 @@ ${closing(true)}
         <p class="lede rv">The Director plans with you: the occasion and goal, ideas, a brief, a script, a storyboard and a price. Planning is free. Work begins only when you approve it.</p>
         <ul class="ticks rv"><li>Start from an occasion, a product or a goal</li><li>A brand kit built from your logo, product photos and earlier ads</li><li>Scripts in English, Hindi and other Indian languages</li></ul>
       </div>
-      <figure class="figure vis rv"><img src="${C}/home.webp" width="1364" height="848" alt="Cinemity home screen with the Director" loading="lazy"><figcaption>Home, with the Director beside it</figcaption></figure>
+      <div class="vis plan rv" role="img" aria-label="The Director's plan: occasion and goal, ideas, brief, script, storyboard, price, film, every size">
+        <p class="plan-q">“Brief me like you’d brief an agency.”</p>
+        <ol>${['Occasion and goal', 'Ideas', 'Brief', 'Script', 'Storyboard', 'Price'].map((t, i) => `<li><span class="mono">${String(i + 1).padStart(2, '0')}</span>${t}<em>free</em></li>`).join('')}<li class="pay"><span class="mono">07</span>Film<em>on approval</em></li><li class="pay"><span class="mono">08</span>Every size<em>on approval</em></li></ol>
+      </div>
     </div>
     <div class="feature flip">
       <div class="txt">
         ${label('04', 'Generation')}
         <h2 class="h2 rv">Camera, lens and light, in a crew’s <em class="s">own words.</em></h2>
         <p class="lede rv">Choose a move, a lens and a lighting set-up, and Cinemity adds the exact wording to the shot. Work across several leading video models and pick the one that suits each clip.</p>
-        <ul class="ticks rv"><li>Images, posters and video from the same brief</li><li>You choose the model for each clip, with a fallback if a route fails</li><li>The cost in credits is shown on the button before you generate</li></ul>
+        <ul class="ticks rv"><li>Images, posters and video from the same brief</li><li>You choose the model for each clip, with a fallback if a route fails</li><li>The price is shown before anything is made</li></ul>
       </div>
-      <div class="vis rv" style="display:grid;gap:16px">
-        <figure class="figure"><img src="${C}/video.webp" width="1126" height="330" alt="Cinemity video screen showing camera, lens, lighting and model controls and the credit cost" loading="lazy"><figcaption>Video. The price shows before anything is spent.</figcaption></figure>
-        <figure class="figure" style="max-width:300px"><img src="${C}/lenses.webp" width="296" height="338" alt="Lens choices in Cinemity from 16mm ultra wide to 100mm macro" loading="lazy"><figcaption>Lenses</figcaption></figure>
+      <div class="vis words rv">
+        ${clip('fly-in')}
+        <div class="words-card"><h4>The words Cinemity adds to the shot</h4>
+          <dl><dt>Camera · Push in</dt><dd>Slow steady push in towards the subject</dd><dt>Lens · 35mm natural</dt><dd>shot on a 35mm lens, natural perspective</dd><dt>Light · Golden hour</dt><dd>warm golden-hour sunlight, long soft shadows</dd></dl>
+        </div>
       </div>
     </div>
     <div class="feature">
@@ -393,7 +385,7 @@ ${closing(true)}
         <p class="lede rv">Place people, props and the camera on a floor plan and see through the lens in grey 3D. The camera path becomes a guide that the video model is asked to follow.</p>
         <ul class="ticks rv"><li>Floor plan and through-the-lens views</li><li>Height, lens and aim set per shot</li><li>The take’s script written out beside the scene</li></ul>
       </div>
-      <figure class="figure vis rv"><img src="${C}/blockout.webp" width="1408" height="796" alt="Cinemity 3D blockout with a floor plan, a through-the-lens view and shot notes" loading="lazy"><figcaption>3D blockout</figcaption></figure>
+      <figure class="figure vis rv"><img src="${C}/blockout.webp" width="1408" height="796" alt="Cinemity 3D blockout with a floor plan, a through-the-lens view and shot notes" loading="lazy"><figcaption>3D blockout. A screen from Cinemity.</figcaption></figure>
     </div>
     <div class="feature flip">
       <div class="txt">
@@ -402,9 +394,9 @@ ${closing(true)}
         <p class="lede rv">Cut by the words of the transcript, use one-tap tools, and keep captions, voice and music on their own tracks.</p>
         <ul class="ticks rv"><li>Edit by the words: click a word to jump, select words to cut</li><li>One-tap tools and templates</li><li>Voice, music and captions on separate tracks</li></ul>
       </div>
-      <div class="vis rv" style="display:grid;gap:16px">
-        <figure class="figure"><img src="${C}/editor-tracks.webp" width="760" height="165" alt="Editor timeline tracks in Cinemity" loading="lazy"><figcaption>Timeline tracks</figcaption></figure>
-        <div class="duo"><figure class="figure"><img src="${C}/editor-words.webp" width="320" height="503" alt="Editing by the words of the transcript" loading="lazy"><figcaption>Edit by the words</figcaption></figure><figure class="figure"><img src="${C}/editor-tools.webp" width="352" height="427" alt="One-tap editing tools" loading="lazy"><figcaption>One-tap tools</figcaption></figure></div>
+      <div class="vis tracks rv" role="img" aria-label="Scenes, voice, music and captions on separate tracks">
+        ${[['Scenes', [[0, 22], [23, 20], [44, 30], [75, 25]]], ['Voice', [[2, 34], [40, 26], [70, 24]]], ['Music', [[0, 100]]], ['Captions', [[2, 14], [18, 16], [40, 12], [54, 12], [70, 10], [82, 12]]]].map(([n, segs], r) => `<div class="track"><span class="mono">${n}</span><div>${segs.map(([l, w]) => `<i style="left:${l}%;width:${w}%"></i>`).join('')}</div></div>`).join('')}
+        <p class="mono muted">Illustration of the editor’s tracks, drawn in code.</p>
       </div>
     </div>
   </div>
@@ -437,12 +429,11 @@ ${closing(true)}
       <p class="lede rv">Four guided ways in, each for a different kind of work. Agencies and in-house teams brief it the way they would brief a crew.</p>
     </div>
     <div class="rows">
-      <div class="row rv"><div class="k"><span class="mono">ADS</span><h3 class="h3">Brands with a product to sell</h3></div><div class="v"><p>Paste a link to a product page. Cinemity reads the name, price, photos and reviews, checks the details with you, then offers ideas for ad films, posters and every size.</p></div></div>
-      <div class="row rv"><div class="k"><span class="mono">UGC</span><h3 class="h3">Brands selling on social</h3></div><div class="v"><p>Creator-style videos with the real product: testimonials, unboxings, problem and solution, before and after. Each video is priced before it is made and labelled as made with AI.</p></div></div>
-      <div class="row rv"><div class="k"><span class="mono">DRAMA</span><h3 class="h3">Creators building an audience</h3></div><div class="v"><p>Vertical episodic series, with a series bible that keeps faces, places and the look the same from episode to episode.</p></div></div>
-      <div class="row rv"><div class="k"><span class="mono">ANIMATION</span><h3 class="h3">Teams that need motion, fast</h3></div><div class="v"><p>Kinetic type, product films, charts and logo reveals, with the exact words, prices and logo on screen.</p></div></div>
+      <div class="row door rv"><div class="k">${clip('ingredient-storm','mini')}<div><span class="mono">ADS</span><h3 class="h3">Brands with a product to sell</h3></div></div><div class="v"><p>Paste a link to a product page. Cinemity reads the name, price, photos and reviews, checks the details with you, then offers ideas for ad films, posters and every size.</p></div></div>
+      <div class="row door rv"><div class="k">${clip('street-mic','mini')}<div><span class="mono">UGC</span><h3 class="h3">Brands selling on social</h3></div></div><div class="v"><p>Creator-style videos with the real product: testimonials, unboxings, problem and solution, before and after. Each video is priced before it is made and labelled as made with AI.</p></div></div>
+      <div class="row door rv"><div class="k">${clip('rain-confession','mini')}<div><span class="mono">DRAMA</span><h3 class="h3">Creators building an audience</h3></div></div><div class="v"><p>Vertical episodic series, with a series bible that keeps faces, places and the look the same from episode to episode.</p></div></div>
+      <div class="row door rv"><div class="k">${clip('clay-you','mini')}<div><span class="mono">ANIMATION</span><h3 class="h3">Teams that need motion, fast</h3></div></div><div class="v"><p>Kinetic type, product films, charts and logo reveals, with the exact words, prices and logo on screen.</p></div></div>
     </div>
-    <figure class="figure rv" style="margin-top:56px;max-width:1080px"><img src="${C}/ugc.webp" width="1080" height="730" alt="Cinemity creator-video formats: testimonial, unboxing, problem and solution, and more" loading="lazy"><figcaption>Creator videos. Pick a format, a creator and a voice.</figcaption></figure>
   </div>
 </section>
 
@@ -450,13 +441,13 @@ ${closing(true)}
   <div class="wrap">
     <div class="sec-head">
       ${label('09', 'Where it stands')}
-      <h2 class="h2 rv">Working software, in early <em class="s">access.</em></h2>
-      <p class="lede rv">Cinemity is built and running. The screens on this page are from the product. We describe what works today, and we say where our own testing has limits.</p>
+      <h2 class="h2 rv">Live, and open for <em class="s">sign-up.</em></h2>
+      <p class="lede rv">Cinemity is live at cinemity.ai. The clips on this page were made in it. We describe what works today, and we say where our own testing has limits.</p>
     </div>
     <div class="rows">
       <div class="row rv"><div class="k"><span class="tag"><i></i>In the product</span></div><div class="v"><p>The Director and its planning flow, the brand kit, video and image generation across several models, the camera, lens and lighting vocabulary, 3D blockout and guide paths, the editor with captions, voice and music tracks, the four guided ways in, automatic checks and export in four shapes.</p></div></div>
       <div class="row rv"><div class="k"><span class="tag"><i style="background:#F5B544;box-shadow:0 0 8px #F5B544"></i>Still being tested</span></div><div class="v"><p>A film critic that watches and listens to a finished film and reports faults by timestamp. In our test it caught four of five planted faults, missed a jump in the story, and raised false alarms on a deliberate effect. So far it has been tested on our own films, not on customer work.</p></div></div>
-      <div class="row rv"><div class="k"><span class="tag">Commercial model</span></div><div class="v"><p>Work is priced in credits. Each piece of work shows its price before it runs, and nothing is spent until you approve it.</p></div></div>
+      <div class="row rv"><div class="k"><span class="tag">Commercial model</span></div><div class="v"><p>Monthly plans that include credits, and every plan has every model. The price is shown before anything is made, and you are charged on delivery. Plans are sold in India only for now, in rupees. <a class="link" href="https://cinemity.ai/pricing/" target="_blank" rel="noopener">Current pricing ↗</a></p></div></div>
       <div class="row rv"><div class="k"><span class="tag">How we test</span></div><div class="v"><p>We write down what we test, including what failed, and state the limits beside each result. In one test a 3D guide gave an exact camera path on two new moves, and on a third the model ignored the guide and plain words did better. We record both.</p></div></div>
     </div>
   </div>
@@ -466,8 +457,8 @@ ${closing(true)}
   <div class="wrap" style="text-align:center;display:grid;justify-items:center;gap:26px">
     <img class="rv" src="${C}/cinemity-mark-520.webp" width="470" height="520" alt="" style="width:120px;height:auto;filter:drop-shadow(0 0 40px rgba(124,58,237,.55))" loading="lazy">
     <h2 class="h1"><span class="rv-line">Your next film starts</span><span class="rv-line" style="--d:.08s">with a <em class="s">brief.</em></span></h2>
-    <p class="lede rv" style="margin:0 auto">Ask for a demonstration or early access. You will see the script, the storyboard and the price before anything is spent.</p>
-    <div class="btn-row rv" style="justify-content:center"><a class="btn btn-accent" href="/contact/?interest=cinemity">Request early access ${ARR}</a><a class="btn btn-ghost" href="/technology/">How it is built</a></div>
+    <p class="lede rv" style="margin:0 auto">Brief the Director, or open a door: Ads, UGC, Drama or Animation. You see the script, the storyboard and the price before anything is spent.</p>
+    <div class="btn-row rv" style="justify-content:center"><a class="btn btn-accent" href="${CINE_START}" target="_blank" rel="noopener">Create your Cinemity account ↗</a><a class="btn btn-ghost" href="/contact/?interest=cinemity">Ask for a demonstration</a></div>
     <p class="muted rv" style="font-size:14.5px;margin:8px 0 0">Cinemity is a product of Grovix Ventures Private Limited.</p>
   </div>
 </section>`,
@@ -621,7 +612,7 @@ ${closing(true)}
       <div class="rv" style="margin-top:40px;display:grid;gap:22px;color:var(--text-2);font-size:15.5px">
         <div><span class="label" style="margin-bottom:10px">Email</span><br><a class="link" href="mailto:${site.email}" style="color:var(--text)">${site.email}</a></div>
         <div><span class="label" style="margin-bottom:10px">Office</span><address style="font-style:normal;line-height:1.65">${site.legal}<br>${site.address.join('<br>')}</address></div>
-        <div><span class="label" style="margin-bottom:10px">Product support</span><br>AIHive and Cinemity accounts: <a class="link" href="mailto:${site.productSupport}" style="color:var(--text)">${site.productSupport}</a></div>
+        <div><span class="label" style="margin-bottom:10px">Product support</span><br>AIHive accounts: <a class="link" href="mailto:${site.productSupport}" style="color:var(--text)">${site.productSupport}</a></div>
       </div>
     </div>
     <div class="closing-form" style="align-self:start;position:sticky;top:110px">${form()}</div>

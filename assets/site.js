@@ -134,30 +134,20 @@
   }
   var hc = $('[data-strata]'); if (hc) strata(hc);
 
-  /* ---------- Cinemity screen explorer ---------- */
-  $$('[data-explorer]').forEach(function (root) {
-    var tabs = $$('[role=tab]', root), figs = $$('figure', root), bar = $('[data-shot-name]', root), tl = $('.tabs', root);
-    var i = 0, timer = 0, auto = !reduce, DUR = 7000;
-    function show(n, user) {
-      i = (n + tabs.length) % tabs.length;
-      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
-      figs.forEach(function (f, k) { f.classList.toggle('on', k === i); });
-      if (bar) bar.textContent = tabs[i].dataset.name;
-      if (user) { auto = false; tl.classList.add('paused'); clearTimeout(timer); }
-      else if (auto) { clearTimeout(timer); timer = setTimeout(function () { show(i + 1); }, DUR); }
-    }
-    tabs.forEach(function (t, k) {
-      t.addEventListener('click', function () { show(k, true); });
-      t.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(i + (e.key === 'ArrowRight' ? 1 : -1), true); tabs[i].focus(); }
+  /* ---------- clips made in Cinemity: play only while on screen ---------- */
+  var clips = $$('.clip video');
+  if (clips.length && !reduce && 'IntersectionObserver' in window && !(navigator.connection && navigator.connection.saveData)) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', function () { v.parentNode.classList.add('playing'); }, { once: true }); }
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+        } else if (v.src) v.pause();
       });
-    });
-    tl.style.setProperty('--dur', DUR + 'ms');
-    if (!auto) tl.classList.add('paused');
-    if ('IntersectionObserver' in window && auto) {
-      new IntersectionObserver(function (es) { if (!auto) return; if (es[0].isIntersecting) show(i); else clearTimeout(timer); }, { threshold: 0.35 }).observe(root);
-    } else show(0, !auto);
-  });
+    }, { threshold: 0.6 });
+    clips.forEach(function (v) { cio.observe(v); });
+  }
 
   /* ---------- workflow diagram ---------- */
   $$('[data-flow]').forEach(function (root) {
