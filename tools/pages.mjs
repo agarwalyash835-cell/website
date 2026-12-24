@@ -116,18 +116,32 @@ export function pages({ site, ARR, strataSvg }) {
   </div>
 </section>
 
-<section class="section paper intro">
+<section class="section paper intro" id="about">
   <div class="wrap grid">
     <div class="intro-head">
-      ${label('01', 'The company')}
+      ${label('01', 'About Grovix Ventures Private Limited')}
       <h2 class="h2" style="margin-top:22px"><span class="rv-line">Built in India.</span><span class="rv-line" style="--d:.08s">Designed for <em class="s">the world.</em></span></h2>
+      <ol class="since rv">
+        <li><span class="num">2005</span><div><b>Grovix Distributor</b><small>The business is established in distribution.</small></div></li>
+        <li><span class="num">Since</span><div><b>Publishing, licensing and software</b><small>Activities expand into digital publishing, content licensing and technology.</small></div></li>
+        <li><span class="num">2026</span><div><b>Grovix Ventures Private Limited</b><small>Incorporated on 23 May 2026, with its registered office in Kolkata, India.</small></div></li>
+      </ol>
     </div>
     <div class="intro-body">
-      <p class="statement rv">Grovix Ventures builds its own software products and runs them. <span class="dim">Each one takes work that is spread across many tools and people, and brings it into a single connected system.</span></p>
+      <p class="statement rv">Established in 2005 as Grovix Distributor, the business has evolved over more than two decades, <span class="dim">expanding beyond traditional distribution into digital publishing, content licensing and technology.</span></p>
+      <div class="about-copy rv">
+        <p>The business subsequently became Grovix Ventures Private Limited, incorporated on 23 May 2026, with its registered office in Kolkata, India.</p>
+        <p>Through its publishing imprint, <a href="${site.ebooks}">Grovix Ebooks</a>, the company works with authors, academicians, researchers and professionals to publish academic, educational and reference books in English and Hindi. Its publications cover a wide range of subjects, including science, technology, agriculture, medicine, commerce, management, history and social sciences.</p>
+        <p>The company provides comprehensive publishing services, including manuscript evaluation, editing, typesetting, cover designing, ISBN registration and digital distribution. It also offers digital book collections to universities, colleges, research institutions and libraries.</p>
+        <p>Recognising the growing importance of artificial intelligence, Grovix Ventures has diversified into <a href="/products/#licensing">content licensing for AI training</a>, machine learning and large language models (LLMs). The company provides structured digital content with documented rights, detailed bibliographic information and customised licensing agreements.</p>
+        <p>Grovix Ventures also builds its own software. <a href="/products/cinemity/">Cinemity</a>, its flagship product, is an AI studio for images, video and 3D: it plans every shot with the user, makes ad films, posters and every size, and checks the work before anything is spent. <a href="/products/#aihive">AIHive</a> is an AI-powered business platform designed to help Indian enterprises manage sales, marketing, customer relationships and business automation.</p>
+        <p>With its roots in distribution and a growing presence in digital publishing and technology, Grovix Ventures aims to make knowledge more accessible while creating new opportunities for authors, educational institutions and technology companies.</p>
+      </div>
       <div class="index rv">
-        <a href="/products/cinemity/"><span class="n">01</span><span><b>Creative AI</b><small>Cinemity plans, makes and checks ad films, posters and every size.</small></span>${ARR}</a>
-        <a href="/products/#aihive"><span class="n">02</span><span><b>Business automation</b><small>AIHive builds funnels, checkout, CRM and campaigns from one conversation.</small></span>${ARR}</a>
-        <a href="/products/#ebooks"><span class="n">03</span><span><b>Digital publishing</b><small>Grovix Ebooks publishes ISBN-registered titles and licenses content.</small></span>${ARR}</a>
+        <a href="/products/#licensing"><span class="n">01</span><span><b>Content licensing for AI</b><small>Rights-cleared ebooks, licensed in writing for training and evaluating models.</small></span>${ARR}</a>
+        <a href="/products/#ebooks"><span class="n">02</span><span><b>Digital publishing</b><small>Grovix Ebooks publishes ISBN-registered titles in English and Hindi.</small></span>${ARR}</a>
+        <a href="/products/cinemity/"><span class="n">03</span><span><b>Creative AI</b><small>Cinemity plans, makes and checks ad films, posters and every size.</small></span>${ARR}</a>
+        <a href="/products/#aihive"><span class="n">04</span><span><b>Business automation</b><small>AIHive builds funnels, checkout, CRM and campaigns from one conversation.</small></span>${ARR}</a>
       </div>
     </div>
   </div>
@@ -550,7 +564,7 @@ ${closing(true)}
   <div class="wrap grid">
     <div class="intro-head">${label('01', 'What we do')}</div>
     <div class="intro-body">
-      <p class="statement rv">We are a product company. <span class="dim">We do not build software to order for clients. We find a job that is spread across too many tools and people, and we build one product that does it properly.</span></p>
+      <p class="statement rv">Established in 2005 as Grovix Distributor. <span class="dim">Over more than two decades the business has grown from distribution into digital publishing, content licensing and its own software products. It was incorporated as Grovix Ventures Private Limited on 23 May 2026.</span></p>
       <p class="rv" style="color:var(--ink-2);max-width:36em">Today that means three products. Cinemity is an AI studio that plans, makes and checks creative work. AIHive is an AI sales platform for Indian businesses. Grovix Ebooks is a publishing imprint, with a licensing arm that supplies rights-cleared content for AI training.</p>
       <p class="rv" style="color:var(--ink-2);max-width:36em">The products share an approach: use artificial intelligence where it removes real work, keep the person in control of cost and quality, and be plain about what the software can and cannot do.</p>
     </div>
@@ -585,6 +599,8 @@ ${closing(true)}
     <div class="intro-body">
       <div class="rows rv">
         <div class="row" style="padding-block:20px"><div class="k"><span class="mono" style="margin:0">Legal name</span></div><div class="v"><p style="color:var(--ink)">${site.legal}</p></div></div>
+        <div class="row" style="padding-block:20px"><div class="k"><span class="mono" style="margin:0">Origins</span></div><div class="v"><p style="color:var(--ink)">Established in 2005 as Grovix Distributor</p></div></div>
+        <div class="row" style="padding-block:20px"><div class="k"><span class="mono" style="margin:0">Incorporated</span></div><div class="v"><p style="color:var(--ink)">23 May 2026, registered office in Kolkata, India</p></div></div>
         <div class="row" style="padding-block:20px"><div class="k"><span class="mono" style="margin:0">Office</span></div><div class="v"><p style="color:var(--ink)">${site.address.join(', ')}</p></div></div>
         <div class="row" style="padding-block:20px"><div class="k"><span class="mono" style="margin:0">Products</span></div><div class="v"><p style="color:var(--ink)">Cinemity · AIHive · Grovix Ebooks</p></div></div>
         <div class="row" style="padding-block:20px"><div class="k"><span class="mono" style="margin:0">Enquiries</span></div><div class="v"><p style="color:var(--ink)"><a class="link" href="mailto:${site.email}">${site.email}</a></p></div></div>

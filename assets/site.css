@@ -461,3 +461,16 @@ ul.ticks li::before { content: ''; flex: none; width: 9px; height: 9px; margin-t
   .words { grid-template-columns: 1fr 1.4fr; }
 }
 @media (max-width: 560px) { .words { grid-template-columns: 1fr; } .words .clip { max-width: 60%; } }
+
+/* ---------- about on the home page ---------- */
+.since { margin-top: 44px; border-top: 1px solid var(--ink-line); max-width: 420px; }
+.since li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--ink-line); }
+.since .num { font: 500 12px/1.9 var(--mono); color: #8d8f96; letter-spacing: .04em; }
+.since li:first-child .num, .since li:last-child .num { color: var(--accent); }
+.since b { font-weight: 500; display: block; letter-spacing: -.01em; }
+.since small { color: var(--ink-2); font-size: 14.5px; display: block; margin-top: 2px; }
+.about-copy { max-width: 40em; margin-bottom: 40px; }
+.about-copy p { color: var(--ink-2); }
+.about-copy a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink-line); text-underline-offset: 3px; }
+.about-copy a:hover { text-decoration-color: currentColor; }
+@media (min-width: 901px) { .intro .intro-head { position: sticky; top: 110px; align-self: start; } }
