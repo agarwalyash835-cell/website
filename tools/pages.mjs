@@ -7,12 +7,13 @@ export function pages({ site, ARR, strataSvg }) {
   const cineLogo = (size = 17) => `<span class="cine-logo" style="font-size:${size}px"><img src="${C}/cinemity-mark-80.png" srcset="${C}/cinemity-mark-80.png 1x, ${C}/cinemity-mark-120.png 2x" width="36" height="40" alt=""><span>Cinemity</span></span>`;
 
   const INTERESTS = [
+    ['licensing', 'Content licensing for AI: sample or quote'],
     ['business', 'Business enquiry'],
     ['partnership', 'Technology partnership'],
     ['investment', 'Investment enquiry'],
     ['cinemity', 'Cinemity: demonstration'],
     ['aihive', 'AIHive'],
-    ['licensing', 'Ebooks and content licensing'],
+    ['ebooks', 'Grovix Ebooks: publishing and libraries'],
     ['other', 'Something else'],
   ];
   const form = () => `
@@ -32,7 +33,7 @@ export function pages({ site, ARR, strataSvg }) {
 </form>`;
   const routes = inPage => `
 <div class="routes rv">
-  ${[['business', 'Business enquiries'], ['partnership', 'Technology partnerships'], ['investment', 'Investment enquiries'], ['cinemity', 'Product demonstrations']].map(([k, t]) => `<a href="${inPage ? '#contactForm' : '/contact/?interest=' + k}" data-interest="${k}">${t}</a>`).join('')}
+  ${[['licensing', 'Content licensing for AI'], ['business', 'Business enquiries'], ['partnership', 'Technology partnerships'], ['investment', 'Investment enquiries'], ['cinemity', 'Product demonstrations']].map(([k, t]) => `<a href="${inPage ? '#contactForm' : '/contact/?interest=' + k}" data-interest="${k}">${t}</a>`).join('')}
 </div>`;
 
   /* ---------- workflow ---------- */
@@ -72,7 +73,7 @@ export function pages({ site, ARR, strataSvg }) {
     ['Practical innovation', 'We look for the dull, expensive part of a job and remove it. A feature earns its place when it saves someone real time or money.'],
     ['Design for the person using it', 'A first-time user should be able to make something good. An expert should not be slowed down. We design for both.'],
     ['Responsible use of AI', 'We say which parts are ours and which are third-party models. Our products show the price before any work is made, ask before they spend, and label AI-made media as AI-made.'],
-    ['Infrastructure that scales', 'Work is routed across several model providers, with a fallback when one fails, so a product does not depend on a single supplier.'],
+    ['Documented rights', 'What we publish and license comes with its paperwork: who wrote it, who holds the rights and what a licence permits.'],
     ['Test, and write down what failed', 'We test our own claims and keep notes on the results, including the ones that did not work. Limits are stated next to the claim.'],
   ];
 
@@ -80,7 +81,7 @@ export function pages({ site, ARR, strataSvg }) {
 <section class="section closing" id="contact">
   <div class="wrap grid">
     <div class="closing-head">
-      ${label('09', 'Contact')}
+      ${label('05', 'Contact')}
       <h2 class="h1"><span class="rv-line">Let’s build what</span><span class="rv-line" style="--d:.08s">comes <em class="s">next.</em></span></h2>
       <p class="lede rv">Tell us what you are working on. Whether it is a product demonstration, a partnership or an investment conversation, it reaches the people building the products.</p>
       ${routes(true)}
@@ -89,29 +90,46 @@ export function pages({ site, ARR, strataSvg }) {
   </div>
 </section>`;
 
+
+  /* ---------- licensing: shared blocks ---------- */
+  const E = '/assets/ebooks';
+  const COVERS = [['9788116418735', 'Analytical Chemistry'], ['9788118315957', 'Advanced Accounting'], ['9788116418018', 'Central Asia at the Crossroads'], ['9788116418674', 'Amphibian Evolution'], ['9788116418070', 'A Hindi title on crop improvement'], ['9788116418599', 'Electronic Circuit Engineering'], ['9788116418032', 'Education with Purpose'], ['9788116418513', 'Linear Optimisation'], ['9788118315926', 'Environmental Measurement in Practice'], ['9788116418575', 'Afghan Conflict and Diplomacy'], ['9788116418605', 'Agricultural Geography'], ['9788116418001', 'Wonder Begins with Why'], ['9788118315933', 'Chemistry Across Environmental Systems'], ['9788116418049', 'The Fulfilled Teacher']];
+  const covers = n => `<div class="covers rv" role="group" aria-label="Titles from the Grovix Ebooks catalogue">${COVERS.slice(0, n).map(([i, t]) => `<img src="${E}/${i}-sm.webp" width="320" height="480" loading="lazy" decoding="async" alt="Cover of ${t}, published by Grovix Ebooks">`).join('')}</div>`;
+  const TRUST = [
+    ['We are the publisher', 'The books come from our own imprint, Grovix Ebooks, which works directly with the authors. You deal with the rights holder’s publisher, not a reseller or an aggregator of scraped text.'],
+    ['Every title can be checked', 'Each book has its own ISBN and a public page with its author, subject, language and year. The whole catalogue can be downloaded as a spreadsheet before you speak to us.'],
+    ['Rights documented per title', 'Every title comes with a documented source and rights record, ready for audits, attribution and model cards.'],
+    ['Licensed in writing', 'The agreement states the permitted uses, such as training, fine-tuning and evaluation, with scope and duration. Your legal team knows exactly what is allowed.'],
+    ['A sample before you commit', 'We send a representative set with full metadata, so you can test it in your own pipeline before any agreement.'],
+    ['A registered company', 'You contract with Grovix Ventures Private Limited, a company registered in India with its office in Kolkata.'],
+  ];
+  const trust = () => `<div class="rows">${TRUST.map((t, i) => `<div class="row rv"><div class="k"><span class="mono">${String(i + 1).padStart(2, '0')}</span><h3 class="h3">${t[0]}</h3></div><div class="v"><p>${t[1]}</p></div></div>`).join('')}</div>`;
+  const STEPS = [['Share your brief', 'The subjects, languages, volume and formats your model needs.'], ['Review a sample', 'A representative set with full metadata, to test in your own pipeline.'], ['Agree the licence', 'Clear terms for your use, scope and duration.'], ['Receive the corpus', 'Secure delivery, with ongoing additions if you need them.']];
+  const steps = () => `<ol class="steps rv">${STEPS.map((t, i) => `<li><span class="n num">${String(i + 1).padStart(2, '0')}</span><h3>${t[0]}</h3><p>${t[1]}</p></li>`).join('')}</ol>`;
+
   /* =====================================================  HOME  ===================================================== */
   const home = {
     path: '/',
-    title: 'Grovix Ventures · Intelligence, engineered into software',
-    description: 'Grovix Ventures is an independent technology company from India building AI-powered software: Cinemity for creative production, AIHive for business automation, and Grovix Ebooks for digital publishing.',
+    title: 'Grovix Ventures · Parent company of Grovix Ebooks, AIHive and Cinemity',
+    description: 'Grovix Ventures Private Limited, Kolkata, is the parent company of Grovix Ebooks (publishing and licensed content for AI training), AIHive (business automation) and Cinemity (creative AI).',
     body: `
 <section class="hero">
   <canvas class="hero-canvas" data-strata aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-copy">
       ${label('', 'Grovix Ventures · Kolkata, India')}
-      <h1 class="display"><span class="rv-line">Intelligence,</span><span class="rv-line" style="--d:.09s"><em class="s">engineered</em> into</span><span class="rv-line" style="--d:.18s">software.</span></h1>
-      <p class="lede rv" style="--d:.3s">An independent technology company from India. We build AI-powered products for creative production, business automation and digital publishing.</p>
+      <h1 class="display"><span class="rv-line">Publishing, data</span><span class="rv-line" style="--d:.09s">and software,</span><span class="rv-line" style="--d:.18s"><em class="s">under one company.</em></span></h1>
+      <p class="lede rv" style="--d:.3s">Grovix Ventures Private Limited is the parent company of Grovix Ebooks, AIHive and Cinemity: three businesses in publishing and licensed content, business automation and creative AI.</p>
       <div class="btn-row rv" style="--d:.4s">
-        <a class="btn btn-primary" href="/products/">Explore our products ${ARR}</a>
-        <a class="btn btn-ghost" href="/about/">About Grovix</a>
+        <a class="btn btn-primary" href="#businesses">Our businesses ${ARR}</a>
+        <a class="btn btn-ghost" href="/licensing/">License content for AI</a>
       </div>
     </div>
     <dl class="hero-meta rv" style="--d:.5s">
-      <div><dt>Flagship</dt><dd><a href="/products/cinemity/">Cinemity, an AI studio for images, video and 3D</a></dd></div>
-      <div><dt>Automation</dt><dd><a href="/products/#aihive">AIHive, an AI sales platform</a></dd></div>
-      <div><dt>Publishing</dt><dd><a href="/products/#ebooks">Grovix Ebooks and licensed content</a></dd></div>
-      <div><dt>Based in</dt><dd>Kolkata, West Bengal</dd></div>
+      <div><dt>Publishing and licensed content</dt><dd><a href="${site.ebooks}">Grovix Ebooks ↗</a></dd></div>
+      <div><dt>Business automation</dt><dd><a href="${site.aihive}" target="_blank" rel="noopener">AIHive ↗</a></dd></div>
+      <div><dt>Creative AI</dt><dd><a href="https://cinemity.ai/" target="_blank" rel="noopener">Cinemity ↗</a></dd></div>
+      <div><dt>Parent company</dt><dd>Grovix Ventures Pvt Ltd, Kolkata</dd></div>
     </dl>
   </div>
 </section>
@@ -133,68 +151,63 @@ export function pages({ site, ARR, strataSvg }) {
         <p>The business subsequently became Grovix Ventures Private Limited, incorporated on 23 May 2026, with its registered office in Kolkata, India.</p>
         <p>Through its publishing imprint, <a href="${site.ebooks}">Grovix Ebooks</a>, the company works with authors, academicians, researchers and professionals to publish academic, educational and reference books in English and Hindi. Its publications cover a wide range of subjects, including science, technology, agriculture, medicine, commerce, management, history and social sciences.</p>
         <p>The company provides comprehensive publishing services, including manuscript evaluation, editing, typesetting, cover designing, ISBN registration and digital distribution. It also offers digital book collections to universities, colleges, research institutions and libraries.</p>
-        <p>Recognising the growing importance of artificial intelligence, Grovix Ventures has diversified into <a href="/products/#licensing">content licensing for AI training</a>, machine learning and large language models (LLMs). The company provides structured digital content with documented rights, detailed bibliographic information and customised licensing agreements.</p>
-        <p>Grovix Ventures also builds its own software. <a href="/products/cinemity/">Cinemity</a>, its flagship product, is an AI studio for images, video and 3D: it plans every shot with the user, makes ad films, posters and every size, and checks the work before anything is spent. <a href="/products/#aihive">AIHive</a> is an AI-powered business platform designed to help Indian enterprises manage sales, marketing, customer relationships and business automation.</p>
+        <p>Recognising the growing importance of artificial intelligence, Grovix Ventures has diversified into <a href="/licensing/">content licensing for AI training</a>, machine learning and large language models (LLMs). The company provides structured digital content with documented rights, detailed bibliographic information and customised licensing agreements.</p>
+        <p>Grovix Ventures also builds its own software. <a href="/products/cinemity/">Cinemity</a> is an AI studio for images, video and 3D: it plans every shot with the user, makes ad films, posters and every size, and checks the work before anything is spent. <a href="/products/#aihive">AIHive</a> is an AI-powered business platform designed to help Indian enterprises manage sales, marketing, customer relationships and business automation.</p>
         <p>With its roots in distribution and a growing presence in digital publishing and technology, Grovix Ventures aims to make knowledge more accessible while creating new opportunities for authors, educational institutions and technology companies.</p>
       </div>
-      <div class="index rv">
-        <a href="/products/#licensing"><span class="n">01</span><span><b>Content licensing for AI</b><small>Rights-cleared ebooks, licensed in writing for training and evaluating models.</small></span>${ARR}</a>
-        <a href="/products/#ebooks"><span class="n">02</span><span><b>Digital publishing</b><small>Grovix Ebooks publishes ISBN-registered titles in English and Hindi.</small></span>${ARR}</a>
-        <a href="/products/cinemity/"><span class="n">03</span><span><b>Creative AI</b><small>Cinemity plans, makes and checks ad films, posters and every size.</small></span>${ARR}</a>
-        <a href="/products/#aihive"><span class="n">04</span><span><b>Business automation</b><small>AIHive builds funnels, checkout, CRM and campaigns from one conversation.</small></span>${ARR}</a>
-      </div>
     </div>
   </div>
 </section>
 
-<section class="section cine" id="cinemity">
-  <div class="wrap">
-    <div class="cine-head">
-      <span class="rv">${cineLogo(19)}</span>
-      <h2 class="h1"><span class="rv-line">Meet Cinemity.</span><span class="rv-line" style="--d:.08s">One workspace for the entire <em class="s">creative process.</em></span></h2>
-      <p class="lede rv">Cinemity brings planning, AI generation, 3D previsualisation and editing into one connected studio for brands, agencies and creators. It plans every shot with you, and shows the price before anything is made.</p>
-      <div class="btn-row rv" style="justify-content:center"><a class="btn btn-accent" href="/products/cinemity/">Explore Cinemity ${ARR}</a><a class="btn btn-ghost" href="${CINE}" target="_blank" rel="noopener">Visit cinemity.ai ↗</a></div>
-    </div>
-    ${reel(['giant-in-the-city', 'splash-crown', 'frozen-rain', 'exploded-view', 'door-to-anywhere', 'pop-up-book'])}
-    <div class="facts rv">
-      <div><b class="num">47</b><span>camera moves, each written in the words a film crew uses</span></div>
-      <div><b class="num">7</b><span>lenses, from 16mm ultra wide to anamorphic</span></div>
-      <div><b class="num">14</b><span>lighting set-ups, from golden hour to low-key</span></div>
-      <div><b class="num">4</b><span>output shapes from one film: 9:16, 4:5, 1:1 and 16:9</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="technology">
+<section class="section" id="businesses">
   <div class="wrap">
     <div class="sec-head">
-      ${label('03', 'Technology and innovation')}
-      <h2 class="h2"><span class="rv-line">The hard part is not the model.</span><span class="rv-line" style="--d:.08s">It is everything <em class="s">around it.</em></span></h2>
-      <p class="lede rv">AI models made single clips cheap. They did not make finished work. Someone still has to plan, direct, cut, voice, caption, check and resize. Our engineering goes into that connecting layer. Follow one film through it:</p>
+      ${label('02', 'Our businesses')}
+      <h2 class="h2"><span class="rv-line">One parent company.</span><span class="rv-line" style="--d:.08s">Three <em class="s">businesses.</em></span></h2>
+      <p class="lede rv">Each business has its own name, its own website and its own customers. Grovix Ventures owns and runs all three.</p>
     </div>
-    ${flow()}
-    <div class="btn-row rv" style="margin-top:36px"><a class="link" href="/technology/">How we build ${ARR}</a></div>
+    <div class="biz-list">
+      <article class="biz rv" id="biz-ebooks">
+        <div class="biz-head"><span class="mono">01 · PUBLISHING AND LICENSED CONTENT</span><h3 class="h2">Grovix Ebooks</h3><a class="link" href="${site.ebooks}">ebooks.grovix.co.in ↗</a></div>
+        <div class="biz-body"><p>Our publishing imprint. It works with authors, academicians and researchers to publish academic, educational and reference books in English and Hindi, each with its own ISBN, and supplies digital collections to universities and libraries.</p><p>The same catalogue is licensed in writing to AI companies for training, fine-tuning and evaluating models.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="${site.ebooks}">Visit Grovix Ebooks ↗</a><a class="link" href="/licensing/">Licensing for AI ${ARR}</a></div></div>
+        <div class="biz-vis">${covers(5)}</div>
+      </article>
+      <article class="biz rv" id="biz-aihive">
+        <div class="biz-head"><span class="mono">02 · BUSINESS AUTOMATION</span><h3 class="h2">AIHive</h3><a class="link" href="${site.aihive}" target="_blank" rel="noopener">getaihive.in ↗</a></div>
+        <div class="biz-body"><p>An AI-powered business platform for Indian enterprises. From one conversation, its assistant builds sales funnels, checkout, a CRM, and WhatsApp and email campaigns, with UPI and GST built in.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="${site.aihive}" target="_blank" rel="noopener">Visit AIHive ↗</a><a class="link" href="/products/#aihive">More about AIHive ${ARR}</a></div></div>
+        <div class="biz-vis"><ul class="biz-chips"><li>Funnels and pages</li><li>Checkout and payments</li><li>CRM</li><li>WhatsApp and email campaigns</li><li>UPI and GST built in</li><li>English and Hinglish</li></ul></div>
+      </article>
+      <article class="biz rv" id="biz-cinemity">
+        <div class="biz-head"><span class="mono">03 · CREATIVE AI</span><h3 class="h2">${cineLogo(26)}</h3><a class="link" href="https://cinemity.ai/" target="_blank" rel="noopener">cinemity.ai ↗</a></div>
+        <div class="biz-body"><p>An AI studio for images, video and 3D. Brief it like an agency: it plans every shot, makes the film and every size, and checks the work before anything is spent.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://cinemity.ai/" target="_blank" rel="noopener">Visit Cinemity ↗</a><a class="link" href="/products/cinemity/">More about Cinemity ${ARR}</a></div></div>
+        <div class="biz-vis"><div class="trio">${clip('giant-in-the-city')}${clip('splash-crown')}${clip('exploded-view')}</div></div>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="section bg2" id="verticals">
+<section class="section bg2" id="licensing">
   <div class="wrap">
     <div class="sec-head">
-      ${label('04', 'Other products')}
-      <h2 class="h2 rv">Alongside Cinemity.</h2>
+      ${label('03', 'Licensed content for AI')}
+      <h2 class="h2"><span class="rv-line">Training data you can</span><span class="rv-line" style="--d:.08s"><em class="s">stand behind.</em></span></h2>
+      <p class="lede rv">Scraped text carries legal and quality risk. We supply book-length, edited content from our own publishing imprint, with the paperwork to match: rights-cleared, licensed in writing, and delivered with metadata on every record.</p>
+      <div class="btn-row rv" style="margin-top:30px"><a class="btn btn-primary" href="/contact/?interest=licensing">Request a sample ${ARR}</a><a class="btn btn-ghost" href="/licensing/">How licensing works</a></div>
     </div>
-    <div class="rows">
-      <div class="row rv"><div class="k"><span class="mono">BUSINESS AUTOMATION</span><h3 class="h3">AIHive</h3></div><div class="v"><p>An AI sales platform for Indian businesses. From one message, its assistant builds sales funnels, checkout, a CRM, and WhatsApp and email campaigns, with UPI and GST built in.</p><a class="link" href="/products/#aihive">About AIHive ${ARR}</a></div></div>
-      <div class="row rv"><div class="k"><span class="mono">DIGITAL PUBLISHING</span><h3 class="h3">Grovix Ebooks</h3></div><div class="v"><p>Our publishing imprint. Academic and professional titles by Indian authors, in English and Hindi, each with its own ISBN, catalogued for readers and libraries.</p><a class="link" href="/products/#ebooks">About Grovix Ebooks ${ARR}</a></div></div>
-      <div class="row rv"><div class="k"><span class="mono">LICENSED CONTENT</span><h3 class="h3">Content licensing</h3></div><div class="v"><p>Rights-cleared ebooks licensed in writing for training, fine-tuning and evaluating AI models, delivered with full metadata.</p><a class="link" href="/products/#licensing">About licensing ${ARR}</a></div></div>
+    ${covers(10)}
+    <div class="cols-3 rv" style="margin-top:clamp(48px,6vw,80px)">
+      <div><span class="mono muted">01</span><h3>${TRUST[0][0]}</h3><p>${TRUST[0][1]}</p></div>
+      <div><span class="mono muted">02</span><h3>${TRUST[1][0]}</h3><p>${TRUST[1][1]}</p></div>
+      <div><span class="mono muted">03</span><h3>${TRUST[3][0]}</h3><p>${TRUST[3][1]}</p></div>
     </div>
+    <div class="btn-row rv" style="margin-top:36px"><a class="link" href="/licensing/">Everything a data buyer can check ${ARR}</a><a class="link" href="${site.ebooks}/catalogue/" target="_blank" rel="noopener">Browse the catalogue ↗</a></div>
   </div>
 </section>
 
 <section class="section paper approach">
   <div class="wrap grid">
     <div class="approach-head">
-      ${label('05', 'Our approach')}
+      ${label('04', 'Our approach')}
       <h2 class="h2">How we <em class="s">work.</em></h2>
       <p class="lede">Six commitments that shape what we build and how we describe it.</p>
     </div>
@@ -204,7 +217,7 @@ export function pages({ site, ARR, strataSvg }) {
   </div>
 </section>
 ${closing(true)}
-<script>(function(){var m={'#topics':1,'#licensing':1,'#aihive':1,'#faq':1,'#brands':1};if(m[location.hash])location.replace('/products/'+(location.hash==='#brands'?'':location.hash));})();</script>`,
+<script>(function(){var m={'#topics':1,'#aihive':1,'#faq':1,'#brands':1};if(m[location.hash])location.replace('/products/'+(location.hash==='#brands'?'':location.hash));})();</script>`,
   };
 
   /* =====================================================  PRODUCTS  ===================================================== */
@@ -220,13 +233,13 @@ ${closing(true)}
   ];
   const products = {
     path: '/products/',
-    title: 'Products · Grovix Ventures',
+    title: 'Our businesses · Grovix Ventures',
     description: 'The products of Grovix Ventures: Cinemity, an AI studio for creative production; AIHive, an AI sales platform; and Grovix Ebooks, with content licensing.',
     body: `
 <section class="phero"><div class="wrap">${strataSvg(18, 0.4)}
-  ${label('', 'Products')}
-  <h1 class="h1"><span class="rv-line">Three products.</span><span class="rv-line" style="--d:.08s">One way of <em class="s">building.</em></span></h1>
-  <p class="lede rv">Each product takes a job that used to need many tools and many hands, and turns it into one connected piece of software.</p>
+  ${label('', 'Our businesses')}
+  <h1 class="h1"><span class="rv-line">Three businesses.</span><span class="rv-line" style="--d:.08s">One parent <em class="s">company.</em></span></h1>
+  <p class="lede rv">Grovix Ebooks, AIHive and Cinemity each have their own website and customers. This page says what each one does and where to find it.</p>
 </div></section>
 
 <section class="section-tight cine" id="cinemity">
@@ -235,9 +248,9 @@ ${closing(true)}
       <div class="txt">
         <span class="rv">${cineLogo(18)}</span>
         <h2 class="h2 rv">An AI studio for images, video and <em class="s">3D.</em></h2>
-        <p class="lede rv">Our flagship. Brief it like an agency: it plans every shot, makes the film, the posters and every size, and checks the work before you spend.</p>
+        <p class="lede rv">Our creative AI business. Brief it like an agency: it plans every shot, makes the film, the posters and every size, and checks the work before you spend.</p>
         <ul class="ticks rv"><li>Script and storyboard before anything is spent</li><li>47 camera moves, 7 lenses and 14 lighting set-ups</li><li>3D blockout and guide paths</li><li>An editor with captions, voice and music tracks</li><li>English and Indian languages</li></ul>
-        <div class="btn-row rv" style="margin-top:30px"><a class="btn btn-accent" href="/products/cinemity/">Explore Cinemity ${ARR}</a><a class="link" href="${CINE}" target="_blank" rel="noopener">cinemity.ai ↗</a></div>
+        <div class="btn-row rv" style="margin-top:30px"><a class="btn btn-accent" href="${CINE}" target="_blank" rel="noopener">Visit cinemity.ai ↗</a><a class="link" href="/products/cinemity/">More about Cinemity ${ARR}</a></div>
       </div>
       <div class="vis trio rv">${clip('ingredient-storm')}${clip('street-mic')}${clip('statue-wakes')}</div>
     </div>
@@ -301,7 +314,7 @@ ${closing(true)}
         <li>A representative sample before you commit</li>
       </ul></div>
     </div>
-    <div class="btn-row rv" style="margin-top:44px"><a class="btn btn-primary" href="/contact/?interest=licensing">Enquire about a licence ${ARR}</a></div>
+    <div class="btn-row rv" style="margin-top:44px"><a class="btn btn-primary" href="/licensing/">How licensing works ${ARR}</a><a class="link" href="/contact/?interest=licensing">Request a sample</a></div>
   </div>
 </section>
 
@@ -315,6 +328,128 @@ ${closing(true)}
       <details><summary>How is licence pricing decided?</summary><p>Every licence is quoted on enquiry, based on the subjects, volume, permitted use, exclusivity and delivery you need.</p></details>
       <details><summary>Do you offer exclusive licences?</summary><p>Yes. Exclusive and semi-exclusive terms are available for selected collections, agreed as part of the licence.</p></details>
     </div>
+  </div>
+</section>`,
+  };
+
+
+  /* =====================================================  LICENSING  ===================================================== */
+  const licensing = {
+    path: '/licensing/',
+    title: 'Licensed content for AI training · Grovix Ventures',
+    description: 'Rights-cleared, book-length content from the Grovix Ebooks imprint, licensed in writing for training, fine-tuning and evaluating AI models, with metadata on every record.',
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+      ['Are the ebooks licensed for AI training?', 'Yes. Each agreement states the permitted uses, such as pre-training, fine-tuning and evaluation, along with scope and duration.'],
+      ['Can we see a sample first?', 'Yes. Send us your brief and we will share a representative sample with full metadata before you commit.'],
+      ['Which formats do you deliver?', 'Plain text, JSONL with metadata, EPUB and PDF. Pre-chunked files can be arranged on request.'],
+    ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
+    body: `
+<section class="phero" style="padding-bottom:clamp(40px,5vw,64px)"><div class="wrap">${strataSvg(18, 3.1)}
+  ${label('', 'Licensed content for AI')}
+  <h1 class="h1"><span class="rv-line">Training data you can</span><span class="rv-line" style="--d:.08s"><em class="s">stand behind.</em></span></h1>
+  <p class="lede rv">Rights-cleared, book-length content from our own publishing imprint, licensed in writing for training, fine-tuning and evaluating AI and large language models.</p>
+  <div class="btn-row rv" style="margin-top:32px"><a class="btn btn-primary" href="/contact/?interest=licensing">Request a sample ${ARR}</a><a class="btn btn-ghost" href="${site.ebooks}/catalogue/" target="_blank" rel="noopener">Browse the catalogue ↗</a></div>
+</div></section>
+<section style="padding-bottom:var(--section)"><div class="wrap">${covers(14)}<p class="shot-note">Titles published by Grovix Ebooks. Each has its own ISBN and a public page at ebooks.grovix.co.in.</p></div></section>
+
+<section class="section paper">
+  <div class="wrap">
+    <div class="sec-head">
+      ${label('01', 'Why you can rely on it')}
+      <h2 class="h2 rv">Six things your legal and data teams can <em class="s">check.</em></h2>
+      <p class="lede rv">Scraped text carries legal and quality risk. We would rather you verify us than take our word.</p>
+    </div>
+    ${trust()}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="feature">
+      <div class="txt">
+        ${label('02', 'What you receive')}
+        <h2 class="h2 rv">Clean text, with metadata on every <em class="s">record.</em></h2>
+        <p class="lede rv">Edited, book-length text with front matter and page furniture stripped and the chapter structure kept.</p>
+        <ul class="ticks rv"><li>Plain text, JSONL with metadata, EPUB or PDF</li><li>Title, author, subject, language, year, and word and token counts</li><li>Encrypted transfer to your cloud bucket, or a secure download</li><li>A manifest and checksums for every batch</li><li>One-off delivery, or ongoing additions</li></ul>
+      </div>
+      <div class="vis rv">
+        <pre class="record" aria-label="Example of the metadata fields on a record"><code><span class="c">// The fields on every record. Values shown are from a published title.</span>
+{
+  <b>"isbn"</b>: "978-81-16418-73-5",
+  <b>"title"</b>: "Analytical Chemistry",
+  <b>"author"</b>: "Uma Ghosh",
+  <b>"publisher"</b>: "Grovix Ebooks",
+  <b>"subject"</b>: "Chemistry",
+  <b>"language"</b>: "English",
+  <b>"year"</b>: 2026,
+  <b>"word_count"</b>: <span class="c">supplied per title</span>,
+  <b>"token_count"</b>: <span class="c">supplied per title</span>,
+  <b>"text"</b>: <span class="c">"…"</span>
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg2">
+  <div class="wrap">
+    <div class="sec-head">
+      ${label('03', 'Subjects and languages')}
+      <h2 class="h2 rv">License one subject, or a custom <em class="s">mix.</em></h2>
+      <p class="lede rv">Academic, educational and reference books in English and Hindi. Every collection carries the same metadata, so you can filter, balance and audit what goes into a model.</p>
+    </div>
+    <div class="rows">
+      ${TOPICS.map((t, i) => `<div class="row rv" style="padding-block:22px"><div class="k"><h3 class="h4"><span class="mono muted" style="margin-right:14px">${String(i + 1).padStart(2, '0')}</span>${t[0]}</h3></div><div class="v"><p>${t[1]}</p></div></div>`).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="section paper">
+  <div class="wrap">
+    <div class="sec-head">
+      ${label('04', 'The process')}
+      <h2 class="h2 rv">From brief to <em class="s">dataset.</em></h2>
+    </div>
+    ${steps()}
+    <div class="split rv">
+      <div><h3 class="h3">What shapes a licence</h3><ul>
+        <li>Subjects and languages: the collections you need</li>
+        <li>Volume: number of titles, or total words and tokens</li>
+        <li>Permitted use: research, commercial training, fine-tuning or evaluation</li>
+        <li>Exclusivity and term: non-exclusive or exclusive, and for how long</li>
+        <li>Format and delivery: one-off or ongoing</li>
+      </ul></div>
+      <div><h3 class="h3">What we send for due diligence</h3><ul>
+        <li>The title list, with ISBNs</li>
+        <li>A representative sample with full metadata</li>
+        <li>The rights record for the titles in scope</li>
+        <li>A draft licence for your legal team</li>
+      </ul></div>
+    </div>
+    <p class="muted rv" style="margin-top:28px;max-width:44em">There are no fixed plans. Each licence is shaped around your project and quoted on enquiry.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap grid">
+    <div style="grid-column:1 / span 4" class="closing-head">${label('05', 'Questions')}<h2 class="h2 rv" style="margin-top:22px">Asked by data teams.</h2></div>
+    <div style="grid-column:6 / span 7" class="closing-form faq rv">
+      <details open><summary>Are the ebooks licensed for AI training?</summary><p>Yes. Each agreement states the permitted uses, such as pre-training, fine-tuning and evaluation, along with scope and duration.</p></details>
+      <details><summary>Who holds the rights?</summary><p>The titles are published by our own imprint, Grovix Ebooks. The rights record for each title in scope is shared as part of due diligence.</p></details>
+      <details><summary>Can we see a sample first?</summary><p>Yes. Send us your brief and we will share a representative sample with full metadata before you commit.</p></details>
+      <details><summary>Which formats do you deliver?</summary><p>Plain text, JSONL with metadata, EPUB and PDF. Pre-chunked files can be arranged on request.</p></details>
+      <details><summary>How is pricing decided?</summary><p>Every licence is quoted on enquiry, based on the subjects, volume, permitted use, exclusivity and delivery you need.</p></details>
+      <details><summary>Do you offer exclusive licences?</summary><p>Yes. Exclusive and semi-exclusive terms are available for selected collections, agreed as part of the licence.</p></details>
+      <details><summary>Can we verify the titles ourselves?</summary><p>Yes. Every title has an ISBN and a public page, and the catalogue can be downloaded as a spreadsheet from ebooks.grovix.co.in.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section bg2">
+  <div class="wrap" style="text-align:center;display:grid;justify-items:center;gap:26px">
+    <h2 class="h1"><span class="rv-line">Start with a</span><span class="rv-line" style="--d:.08s"><em class="s">sample.</em></span></h2>
+    <p class="lede rv" style="margin:0 auto">Tell us the subjects, languages and volume you need. We reply by email with a representative set and the title list.</p>
+    <div class="btn-row rv" style="justify-content:center"><a class="btn btn-primary" href="/contact/?interest=licensing">Request a sample ${ARR}</a><a class="btn btn-ghost" href="mailto:${site.email}">${site.email}</a></div>
   </div>
 </section>`,
   };
@@ -565,7 +700,7 @@ ${closing(true)}
     <div class="intro-head">${label('01', 'What we do')}</div>
     <div class="intro-body">
       <p class="statement rv">Established in 2005 as Grovix Distributor. <span class="dim">Over more than two decades the business has grown from distribution into digital publishing, content licensing and its own software products. It was incorporated as Grovix Ventures Private Limited on 23 May 2026.</span></p>
-      <p class="rv" style="color:var(--ink-2);max-width:36em">Today that means three products. Cinemity is an AI studio that plans, makes and checks creative work. AIHive is an AI sales platform for Indian businesses. Grovix Ebooks is a publishing imprint, with a licensing arm that supplies rights-cleared content for AI training.</p>
+      <p class="rv" style="color:var(--ink-2);max-width:36em">Today that means three businesses. Cinemity is an AI studio that plans, makes and checks creative work. AIHive is an AI sales platform for Indian businesses. Grovix Ebooks is a publishing imprint, with a licensing arm that supplies rights-cleared content for AI training.</p>
       <p class="rv" style="color:var(--ink-2);max-width:36em">The products share an approach: use artificial intelligence where it removes real work, keep the person in control of cost and quality, and be plain about what the software can and cannot do.</p>
     </div>
   </div>
@@ -714,5 +849,5 @@ ${closing(true)}
 </div></div></section>`,
   };
 
-  return [home, products, cinemity, technology, about, contact, privacy, terms];
+  return [home, licensing, products, cinemity, technology, about, contact, privacy, terms];
 }

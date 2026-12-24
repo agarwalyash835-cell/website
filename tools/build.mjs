@@ -44,7 +44,7 @@ export function strataSvg(n = 18, seed = 0) {
   return `<svg class="phero-strata" viewBox="0 0 520 500" fill="none" aria-hidden="true">${out}</svg>`;
 }
 
-const NAV = [['/products/', 'Products'], ['/technology/', 'Technology'], ['/about/', 'Company'], ['/contact/', 'Contact']];
+const NAV = [['/licensing/', 'Licensing'], ['/products/', 'Businesses'], ['/about/', 'Company'], ['/contact/', 'Contact']];
 
 function layout(p) {
   const canonical = site.url + p.path;
@@ -83,17 +83,16 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/<
     <nav class="nav-links" aria-label="Primary">
       ${NAV.map(([h, t]) => `<a href="${h}"${p.path.startsWith(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
     </nav>
-    <a class="btn btn-primary btn-sm nav-cta" href="/products/cinemity/">Explore Cinemity</a>
+    <a class="btn btn-primary btn-sm nav-cta" href="/contact/?interest=licensing">Request a sample</a>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
   </div>
 </header>
 <div class="mobile-menu" id="mobileMenu">
   <nav aria-label="Mobile">
-    <a class="big" href="/products/">Products <span>01</span></a>
-    <a class="big" href="/products/cinemity/">Cinemity <span>02</span></a>
-    <a class="big" href="/technology/">Technology <span>03</span></a>
-    <a class="big" href="/about/">Company <span>04</span></a>
-    <a class="big" href="/contact/">Contact <span>05</span></a>
+    <a class="big" href="/licensing/">Licensing <span>01</span></a>
+    <a class="big" href="/products/">Businesses <span>02</span></a>
+    <a class="big" href="/about/">Company <span>03</span></a>
+    <a class="big" href="/contact/">Contact <span>04</span></a>
   </nav>
   <div class="foot"><span>${site.legal}</span><span>Kolkata, India</span><a href="mailto:${site.email}">${site.email}</a></div>
 </div>
@@ -110,12 +109,12 @@ ${p.body}
         <address><a href="mailto:${site.email}">${site.email}</a></address>
       </div>
       <div>
-        <h4>Products</h4>
+        <h4>Our businesses</h4>
         <ul>
-          <li><a href="/products/cinemity/">Cinemity</a></li>
-          <li><a href="/products/#aihive">AIHive</a></li>
-          <li><a href="/products/#ebooks">Grovix Ebooks</a></li>
-          <li><a href="/products/#licensing">Licensed content</a></li>
+          <li><a href="${site.ebooks}">Grovix Ebooks ↗</a></li>
+          <li><a href="${site.aihive}">AIHive ↗</a></li>
+          <li><a href="https://cinemity.ai/">Cinemity ↗</a></li>
+          <li><a href="/licensing/">Licensed content for AI</a></li>
         </ul>
       </div>
       <div>
@@ -124,8 +123,7 @@ ${p.body}
           <li><a href="/about/">About Grovix</a></li>
           <li><a href="/technology/">Technology</a></li>
           <li><a href="/contact/">Contact</a></li>
-          <li><a href="https://cinemity.ai/">cinemity.ai ↗</a></li>
-          <li><a href="${site.ebooks}">ebooks.grovix.co.in ↗</a></li>
+          <li><a href="/products/">Our businesses</a></li>
         </ul>
       </div>
       <div>
@@ -139,7 +137,7 @@ ${p.body}
     <div class="footer-word" aria-hidden="true">Grovix</div>
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> ${site.legal}. All rights reserved.</span>
-      <span>Cinemity, AIHive and Grovix Ebooks are products of ${site.legal}.</span>
+      <span>Grovix Ebooks, AIHive and Cinemity are businesses of ${site.legal}.</span>
     </div>
   </div>
 </footer>
