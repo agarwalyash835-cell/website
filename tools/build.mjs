@@ -44,7 +44,7 @@ export function strataSvg(n = 18, seed = 0) {
   return `<svg class="phero-strata" viewBox="0 0 520 500" fill="none" aria-hidden="true">${out}</svg>`;
 }
 
-const NAV = [['/licensing/', 'Licensing'], ['/products/', 'Businesses'], ['/about/', 'Company'], ['/contact/', 'Contact']];
+const NAV = [['/licensing/', 'Licensing'], ['/products/', 'Businesses'], ['/about/', 'Company'], ['/contact/', 'Contact'], ['https://ebooks.grovix.co.in/', 'Ebooks']];
 
 function layout(p) {
   const canonical = site.url + p.path;
@@ -93,6 +93,7 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/<
     <a class="big" href="/products/">Businesses <span>02</span></a>
     <a class="big" href="/about/">Company <span>03</span></a>
     <a class="big" href="/contact/">Contact <span>04</span></a>
+    <a class="big" href="https://ebooks.grovix.co.in/">Ebooks <span>05</span></a>
   </nav>
   <div class="foot"><span>${site.legal}</span><span>Kolkata, India</span><a href="mailto:${site.email}">${site.email}</a></div>
 </div>
